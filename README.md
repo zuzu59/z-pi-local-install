@@ -9,9 +9,7 @@ Cette commande télécharge le script depuis GitHub et l’exécute.
 Pour l’inspecter au préalable, consultez la section suivante.
 
 ```bash
-url="https://raw.githubusercontent.com/zuzu59/"\
-"z-pi-local-install/master/install-pi-local.sh"
-curl -fsSL "$url" | bash
+curl -fsSL https://raw.githubusercontent.com/zuzu59/z-pi-local-install/master/install-pi-local.sh | bash
 ```
 
 Aucun `sudo` n’est nécessaire. Ne lancez pas le script avec des privilèges
@@ -53,9 +51,7 @@ récupèrent les extensions, et `wget` télécharge l’archive des skills.
 ## Inspecter puis exécuter manuellement
 
 ```bash
-url="https://raw.githubusercontent.com/zuzu59/"\
-"z-pi-local-install/master/install-pi-local.sh"
-curl -fsSL -o install-pi-local.sh "$url"
+curl -fsSL -o install-pi-local.sh https://raw.githubusercontent.com/zuzu59/z-pi-local-install/master/install-pi-local.sh
 less install-pi-local.sh
 bash install-pi-local.sh
 ```
