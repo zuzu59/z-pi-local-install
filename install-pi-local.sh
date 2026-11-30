@@ -18,12 +18,25 @@ done
 mkdir -p "$LOCAL_PREFIX/bin" "$SKILLS_DIR"
 export PATH="$LOCAL_PREFIX/bin:$PATH"
 
+add_pi_node_to_path() {
+  local pi_node_bin="${XDG_DATA_HOME:-${HOME}/.local/share}/pi-node/current/bin"
+  if [[ -x "${pi_node_bin}/node" ]]; then
+    case ":${PATH}:" in
+      *":${pi_node_bin}:"*) ;;
+      *) export PATH="${pi_node_bin}:${PATH}" ;;
+    esac
+  fi
+}
+
+# Pi's standalone Node installer cannot change the parent shell's PATH.
+add_pi_node_to_path
 if [[ ! -x "${LOCAL_PREFIX}/bin/pi" ]] \
   || ! command -v node >/dev/null 2>&1 \
   || ! command -v npm >/dev/null 2>&1; then
   log 'Installation de Pi avec le script officiel (qui installe aussi Node.js/npm)'
   curl -fsSL https://pi.dev/install.sh | sh
 fi
+add_pi_node_to_path
 command -v pi >/dev/null 2>&1 || die 'Pi est installé, mais la commande pi reste introuvable. Vérifiez que ~/.local/bin est dans PATH.'
 for dependency in node npm; do
   command -v "$dependency" >/dev/null 2>&1 || die "${dependency} est introuvable après l’installation de Pi."

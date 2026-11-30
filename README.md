@@ -28,6 +28,8 @@ administrateur.
 ## Ce que le script configure
 
 - Installe Pi avec son installateur officiel si `~/.local/bin/pi` est absent.
+- Ajoute temporairement au `PATH` le Node.js autonome installé par Pi, s’il
+  se trouve sous `~/.local/share/pi-node` ou `$XDG_DATA_HOME/pi-node`.
 - Définit le mode TUI global par défaut sur `regular` dans
   `~/.pi/agent/settings.json`, en préservant les paramètres existants.
 - Installe les extensions Billion Context, Hermes Memory et LiteLLM via la
