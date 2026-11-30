@@ -22,8 +22,7 @@ administrateur.
 - `curl` pour l’installation rapide et l’installateur officiel de Pi
 - `wget`, `tar`, `awk`, `sort` et les commandes Unix usuelles : `mkdir`,
   `mktemp` et `cp`
-- La commande `bili` dans le `PATH`, pour exécuter
-  `bili plugin install pi`
+- Node.js et npm, installés par l’installateur officiel de Pi
 
 ## Ce que le script configure
 
@@ -33,7 +32,8 @@ administrateur.
 - Définit le mode TUI global par défaut sur `regular` dans
   `~/.pi/agent/settings.json`, en préservant les paramètres existants.
 - Installe les extensions Billion Context, Hermes Memory et LiteLLM via la
-  CLI Pi, puis lance `bili plugin install pi`.
+  CLI Pi. Installe aussi le CLI Billion Context dans `~/.local` pour rendre
+  disponible la commande `bili`, puis exécute `bili plugin install pi`.
 - Télécharge l’archive des skills avec `wget` et extrait uniquement `apex`,
   les skills `better*`, `impeccable` et `dev-browser` dans
   `~/.agents/skills/`.

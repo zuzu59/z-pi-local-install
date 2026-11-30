@@ -73,8 +73,11 @@ pi install npm:billion-context
 pi install npm:pi-hermes-memory
 pi install npm:pi-provider-litellm
 
+log 'Installation du CLI Billion Context (commande bili)'
+npm_config_prefix="$LOCAL_PREFIX" npm install --global billion-context
+command -v bili >/dev/null 2>&1 || die 'La commande bili reste introuvable après l’installation de billion-context.'
+
 log 'Installation du plugin Billion Context pour Pi'
-command -v bili >/dev/null 2>&1 || die 'La commande bili est introuvable après installation des extensions.'
 bili plugin install pi
 
 work_dir="$(mktemp -d "${TMPDIR:-/tmp}/pi-skills.XXXXXXXX")"

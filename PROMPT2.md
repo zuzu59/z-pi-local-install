@@ -7,7 +7,7 @@
 1. **Pi coding agent** : https://pi.dev/
    - Configurer le mode TUI global par défaut sur `regular` dans `~/.pi/agent/settings.json`, en préservant les autres paramètres déjà présents.
 2. **Extensions Pi** :
-   - Billion Context : https://pi.dev/packages/billion-context — inclure également la commande `bili plugin install pi`.
+   - Billion Context : https://pi.dev/packages/billion-context — installer aussi son CLI `bili` dans l’espace utilisateur, puis exécuter `bili plugin install pi`.
    - Hermes Memory : https://pi.dev/packages/pi-hermes-memory?name=hermes
    - Provider LiteLLM : https://pi.dev/packages/pi-provider-litellm?name=litellm
 3. **Skills**, dans `~/.agents/skills/`, et uniquement celles-ci :
