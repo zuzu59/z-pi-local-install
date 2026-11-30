@@ -19,7 +19,6 @@ administrateur.
 
 ## Prérequis
 
-- Node.js et npm
 - `curl` pour l’installation rapide et l’installateur officiel de Pi
 - `wget`, `tar`, `awk`, `sort` et les commandes Unix usuelles : `mkdir`,
   `mktemp` et `cp`
@@ -39,7 +38,8 @@ administrateur.
 - Signale les dossiers de skills déjà présents et les conserve sans les
   remplacer.
 
-Pi est installé par la commande officielle :
+Le script installe Pi en premier avec sa commande officielle, qui fournit aussi
+Node.js et npm pour installer les extensions :
 
 ```bash
 curl -fsSL https://pi.dev/install.sh | sh

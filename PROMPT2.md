@@ -18,7 +18,7 @@
 
 ## Contraintes du script
 
-- Pour installer Pi, utilise exactement la commande officielle `curl -fsSL https://pi.dev/install.sh | sh`.
+- Installe Pi en premier avec la commande officielle `curl -fsSL https://pi.dev/install.sh | sh`, qui fournit aussi Node.js et npm nécessaires aux étapes suivantes.
 - Pour récupérer les skills depuis GitHub, utilise `wget` et aucun autre client de téléchargement. Les URL `/tree/...` désignent des dossiers, pas des fichiers téléchargeables directement : prévois une méthode fiable pour extraire uniquement les répertoires demandés.
 - Installe dans l’espace utilisateur, sans privilèges administrateur et sans modifier les fichiers en dehors de la configuration nécessaire à Pi (y compris `~/.pi/agent/settings.json`) et de `~/.agents/skills/`.
 - Rends le script relançable sans créer de doublons ni écraser silencieusement des fichiers existants. Signale clairement les conflits et les erreurs.

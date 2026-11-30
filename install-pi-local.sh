@@ -11,18 +11,23 @@ readonly SKILLS_DIR="${HOME}/.agents/skills"
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'Erreur : %s\n' "$*" >&2; exit 1; }
 
-for dependency in npm node curl wget tar awk sort mkdir mktemp cp; do
+for dependency in curl wget tar awk sort mkdir mktemp cp; do
   command -v "$dependency" >/dev/null 2>&1 || die "La commande ${dependency} est requise."
 done
 
 mkdir -p "$LOCAL_PREFIX/bin" "$SKILLS_DIR"
 export PATH="$LOCAL_PREFIX/bin:$PATH"
 
-if [[ ! -x "${LOCAL_PREFIX}/bin/pi" ]]; then
-  log 'Installation de Pi avec le script officiel'
+if [[ ! -x "${LOCAL_PREFIX}/bin/pi" ]] \
+  || ! command -v node >/dev/null 2>&1 \
+  || ! command -v npm >/dev/null 2>&1; then
+  log 'Installation de Pi avec le script officiel (qui installe aussi Node.js/npm)'
   curl -fsSL https://pi.dev/install.sh | sh
 fi
 command -v pi >/dev/null 2>&1 || die 'Pi est installé, mais la commande pi reste introuvable. Vérifiez que ~/.local/bin est dans PATH.'
+for dependency in node npm; do
+  command -v "$dependency" >/dev/null 2>&1 || die "${dependency} est introuvable après l’installation de Pi."
+done
 
 log 'Configuration du mode TUI regular par défaut'
 mkdir -p "${HOME}/.pi/agent"
