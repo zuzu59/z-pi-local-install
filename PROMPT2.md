@@ -1,0 +1,30 @@
+# Générer un installateur local pour Pi
+
+Écris un petit script Bash, prêt à être enregistré et exécuté par l’utilisateur sur sa propre machine, qui installe Pi coding agent et configure les éléments listés ci-dessous.
+
+## Éléments à installer
+
+1. **Pi coding agent** : https://pi.dev/
+   - Configurer le mode TUI global par défaut sur `regular` dans `~/.pi/agent/settings.json`, en préservant les autres paramètres déjà présents.
+2. **Extensions Pi** :
+   - Billion Context : https://pi.dev/packages/billion-context — inclure également la commande `bili plugin install pi`.
+   - Hermes Memory : https://pi.dev/packages/pi-hermes-memory?name=hermes
+   - Provider LiteLLM : https://pi.dev/packages/pi-provider-litellm?name=litellm
+3. **Skills**, dans `~/.agents/skills/`, et uniquement celles-ci :
+   - `apex` : https://github.com/zuzu59/z-skills/tree/master/skills/apex
+   - tous les répertoires correspondant à `better*` : https://github.com/zuzu59/z-skills/tree/master/skills/better*
+   - `impeccable` : https://github.com/zuzu59/z-skills/tree/master/skills/impeccable
+   - `dev-browser` : https://github.com/zuzu59/z-skills/tree/master/skills/dev-browser
+
+## Contraintes du script
+
+- Utilise `wget` comme seul outil de téléchargement : pas de `curl`, `git` ni autre client de téléchargement.
+- Les URL GitHub de type `/tree/...` désignent des dossiers, pas des fichiers téléchargeables directement. Prévois donc une méthode fiable pour récupérer les seuls répertoires demandés, sans installer d’autres skills.
+- Installe dans l’espace utilisateur, sans privilèges administrateur et sans modifier les fichiers en dehors de la configuration nécessaire à Pi (y compris `~/.pi/agent/settings.json`) et de `~/.agents/skills/`.
+- Rends le script relançable sans créer de doublons ni écraser silencieusement des fichiers existants. Signale clairement les conflits et les erreurs.
+- Vérifie les prérequis nécessaires, affiche les étapes effectuées et arrête-toi proprement en cas d’échec.
+- N’inclus pas de secrets ni d’identifiants.
+
+## Réponse attendue
+
+Fournis le contenu complet du script, avec une brève explication de son fonctionnement et des prérequis. **Ne lance pas le script, ne l’installe pas et ne modifie pas la machine courante.**
