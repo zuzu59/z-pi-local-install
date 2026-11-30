@@ -4,7 +4,6 @@ set -Eeuo pipefail
 # Installe Pi dans ~/.local et les skills demandées dans ~/.agents/skills.
 # Les extensions sont ajoutées à la configuration Pi via la CLI `pi`.
 
-readonly PI_PACKAGE='@mariozechner/pi-coding-agent'
 readonly SKILLS_ARCHIVE_URL='https://codeload.github.com/zuzu59/z-skills/tar.gz/refs/heads/master'
 readonly LOCAL_PREFIX="${HOME}/.local"
 readonly SKILLS_DIR="${HOME}/.agents/skills"
@@ -12,7 +11,7 @@ readonly SKILLS_DIR="${HOME}/.agents/skills"
 log() { printf '\n==> %s\n' "$*"; }
 die() { printf 'Erreur : %s\n' "$*" >&2; exit 1; }
 
-for dependency in npm node wget tar awk sort mkdir mktemp cp; do
+for dependency in npm node curl wget tar awk sort mkdir mktemp cp; do
   command -v "$dependency" >/dev/null 2>&1 || die "La commande ${dependency} est requise."
 done
 
@@ -20,8 +19,8 @@ mkdir -p "$LOCAL_PREFIX/bin" "$SKILLS_DIR"
 export PATH="$LOCAL_PREFIX/bin:$PATH"
 
 if [[ ! -x "${LOCAL_PREFIX}/bin/pi" ]]; then
-  log "Installation de Pi dans ${LOCAL_PREFIX}"
-  npm_config_prefix="$LOCAL_PREFIX" npm install --global "$PI_PACKAGE"
+  log 'Installation de Pi avec le script officiel'
+  curl -fsSL https://pi.dev/install.sh | sh
 fi
 command -v pi >/dev/null 2>&1 || die 'Pi est installé, mais la commande pi reste introuvable. Vérifiez que ~/.local/bin est dans PATH.'
 

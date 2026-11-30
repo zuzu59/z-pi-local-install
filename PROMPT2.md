@@ -18,8 +18,8 @@
 
 ## Contraintes du script
 
-- Utilise `wget` comme seul outil de téléchargement : pas de `curl`, `git` ni autre client de téléchargement.
-- Les URL GitHub de type `/tree/...` désignent des dossiers, pas des fichiers téléchargeables directement. Prévois donc une méthode fiable pour récupérer les seuls répertoires demandés, sans installer d’autres skills.
+- Pour installer Pi, utilise exactement la commande officielle `curl -fsSL https://pi.dev/install.sh | sh`.
+- Pour récupérer les skills depuis GitHub, utilise `wget` et aucun autre client de téléchargement. Les URL `/tree/...` désignent des dossiers, pas des fichiers téléchargeables directement : prévois une méthode fiable pour extraire uniquement les répertoires demandés.
 - Installe dans l’espace utilisateur, sans privilèges administrateur et sans modifier les fichiers en dehors de la configuration nécessaire à Pi (y compris `~/.pi/agent/settings.json`) et de `~/.agents/skills/`.
 - Rends le script relançable sans créer de doublons ni écraser silencieusement des fichiers existants. Signale clairement les conflits et les erreurs.
 - Vérifie les prérequis nécessaires, affiche les étapes effectuées et arrête-toi proprement en cas d’échec.

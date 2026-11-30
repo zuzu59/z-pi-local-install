@@ -20,7 +20,7 @@ administrateur.
 ## Prérequis
 
 - Node.js et npm
-- `curl` pour la commande d’installation rapide
+- `curl` pour l’installation rapide et l’installateur officiel de Pi
 - `wget`, `tar`, `awk`, `sort` et les commandes Unix usuelles : `mkdir`,
   `mktemp` et `cp`
 - La commande `bili` dans le `PATH`, pour exécuter
@@ -28,7 +28,7 @@ administrateur.
 
 ## Ce que le script configure
 
-- Installe Pi coding agent dans `~/.local` s’il n’y est pas déjà présent.
+- Installe Pi avec son installateur officiel si `~/.local/bin/pi` est absent.
 - Définit le mode TUI global par défaut sur `regular` dans
   `~/.pi/agent/settings.json`, en préservant les paramètres existants.
 - Installe les extensions Billion Context, Hermes Memory et LiteLLM via la
@@ -39,8 +39,14 @@ administrateur.
 - Signale les dossiers de skills déjà présents et les conserve sans les
   remplacer.
 
-Le script nécessite un accès réseau. npm et la CLI Pi téléchargent les
-composants concernés ; `wget` télécharge l’archive des skills.
+Pi est installé par la commande officielle :
+
+```bash
+curl -fsSL https://pi.dev/install.sh | sh
+```
+
+Le script nécessite un accès réseau. `curl` installe Pi, npm et la CLI Pi
+récupèrent les extensions, et `wget` télécharge l’archive des skills.
 
 ## Inspecter puis exécuter manuellement
 
