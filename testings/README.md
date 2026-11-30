@@ -6,6 +6,8 @@ skills sans modifier le système ni le dossier personnel de l’hôte.
 
 Le conteneur utilise Ubuntu 24.04 et Node.js 22 avec npm. Il a été testé le
 2026-11-30 sur amd64 avec Ubuntu 24.04.5, Node.js v22.23.5 et npm 10.9.9.
+Zsh et Fish sont aussi installés pour vérifier les fichiers de démarrage de ces
+shells sur Linux.
 Node.js est fourni pour que l’installateur officiel de Pi puisse s’exécuter
 sans prompt interactif pendant le test. Les images de base sont épinglées par
 digest ; les paquets Ubuntu sont récupérés depuis les dépôts au moment du
@@ -31,6 +33,7 @@ dans le système de fichiers éphémère du conteneur.
 ```bash
 docker run --rm --name pi-installer-test \
   -e HOME=/tmp/pi-installer-test-home \
+  -e SHELL=/bin/bash \
   -e XDG_DATA_HOME=/tmp/pi-installer-test-home/.local/share \
   -v "$PWD/install-pi-local.sh:/tmp/install-pi-local.sh:ro" \
   pi-installer-test:local \
@@ -50,6 +53,7 @@ La commande teste `master` par défaut. Pour une branche temporaire, définir
 branch="${INSTALLER_BRANCH:-master}"
 docker run --rm --name pi-installer-remote-test \
   -e HOME=/tmp/pi-installer-remote-test-home \
+  -e SHELL=/bin/bash \
   -e XDG_DATA_HOME=/tmp/pi-installer-remote-test-home/.local/share \
   -e INSTALLER_BRANCH="$branch" \
   pi-installer-test:local \
@@ -97,6 +101,20 @@ Les tests téléchargent et installent réellement Pi, les extensions npm et les
 skills. Ils peuvent prendre plusieurs minutes et nécessitent une connexion
 réseau. Le test ne couvre pas l’installation interactive de Node.js par Pi :
 le conteneur fournit déjà Node.js et npm.
+
+Le test standard configure Bash. Pour simuler un autre shell, passez
+`-e SHELL=/bin/zsh` ou `-e SHELL=/usr/bin/fish` au `docker run` ; pour Zsh,
+`ZDOTDIR` peut aussi être fourni. Vérifiez ensuite que le nouveau shell inclut
+`$HOME/.local/bin` dans son `PATH`. Ce test Linux ne remplace pas un test dans
+Terminal.app sur macOS ; macOS utilise Zsh par défaut depuis Catalina.
+
+Références officielles pour les fichiers de démarrage :
+
+- [Bash — Startup Files](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html)
+- [Zsh — Startup/Shutdown Files](https://zsh.sourceforge.io/Doc/Release/Files.html)
+- [Fish — Configuration files](https://fishshell.com/docs/current/language.html#configuration-files)
+- [Fish — `fish_add_path`](https://fishshell.com/docs/current/cmds/fish_add_path.html)
+- [Apple — Use zsh as the default shell on Mac](https://support.apple.com/en-us/102360)
 
 ## Nettoyage
 

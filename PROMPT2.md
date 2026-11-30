@@ -20,8 +20,10 @@
 
 - Installe Pi en premier avec la commande officielle `curl -fsSL https://pi.dev/install.sh | sh`, qui fournit aussi Node.js et npm nécessaires aux étapes suivantes.
 - Pour récupérer les skills depuis GitHub, utilise `wget` et aucun autre client de téléchargement. Les URL `/tree/...` désignent des dossiers, pas des fichiers téléchargeables directement : prévois une méthode fiable pour extraire uniquement les répertoires demandés.
-- Installe dans l’espace utilisateur, sans privilèges administrateur et sans modifier les fichiers en dehors de la configuration nécessaire à Pi (y compris `~/.pi/agent/settings.json`) et de `~/.agents/skills/`.
+- Installe dans l’espace utilisateur, sans privilèges administrateur. En plus de la configuration Pi et de `~/.agents/skills/`, ne modifie que les fichiers de démarrage shell nécessaires pour rendre `~/.local/bin` persistant dans le `PATH`.
 - Rends le script relançable sans créer de doublons ni écraser silencieusement des fichiers existants. Signale clairement les conflits et les erreurs.
+- Configure le `PATH` de façon idempotente selon le shell de connexion reconnu : Bash (`.bashrc` et le premier fichier existant parmi `.bash_profile`, `.bash_login`, `.profile`), Zsh (`$ZDOTDIR/.zshenv`), Fish (`${XDG_CONFIG_HOME:-$HOME/.config}/fish/config.fish`) et shells POSIX (`~/.profile`). Respecte `ZDOTDIR` et `XDG_CONFIG_HOME`, préserve tout contenu existant et utilise un bloc gardé contre les doublons.
+- Ne devine pas les fichiers de démarrage des shells inconnus ou C-shell ; affiche une instruction manuelle. Demande un `logout/login` ou la réouverture du terminal uniquement quand une nouvelle configuration persistante a été ajoutée.
 - Vérifie les prérequis nécessaires, affiche les étapes effectuées et arrête-toi proprement en cas d’échec.
 - N’inclus pas de secrets ni d’identifiants.
 

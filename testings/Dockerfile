@@ -7,7 +7,7 @@ COPY --from=node_runtime /usr/local /usr/local
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates curl wget tar gawk xz-utils \
+        ca-certificates curl wget tar gawk xz-utils zsh fish \
     && rm -rf /var/lib/apt/lists/*
 
 RUN node --version && npm --version

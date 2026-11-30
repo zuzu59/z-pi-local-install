@@ -5,8 +5,10 @@
   the installer or its test workflow.
 - Keep `install-pi-local.sh`, `PROMPT2.md`, and `README.md` consistent when
   installation behavior changes.
-- Preserve existing Pi settings and skills; inspect the script before
-  altering installation behavior.
+- Preserve existing Pi settings, skills, and shell startup content; inspect the
+  script before altering installation behavior.
+- Keep persistent PATH setup idempotent and aligned with the documented Bash,
+  Zsh, Fish, and POSIX shell startup-file matrix.
 - Keep the quick-install command in `README.md` as the direct GitHub raw
   `curl | bash` command.
 
